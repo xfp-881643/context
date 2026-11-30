@@ -10,15 +10,12 @@ Find where file placement makes a project hard to navigate or change, and design
 1. Scope to the user's path/pain point, or inventory the repo at a high level and inspect trouble spots first. Keep an established layout when it works.
 2. Identify languages, frameworks, app vs library, workspace/package boundaries, entry points, and build/test/package commands. Separate authored source, tests, resources, tooling, generated output, and vendored code (never relocate generated/vendored files; inspect their producers). Paths can be contracts: runtime discovery, package visibility, public imports, routing, and published artifacts may depend on them.
 3. Use symbol-aware tools (LSP / code graph) when available; otherwise search and read source. Map directory roles, file clusters, cross-scope dependencies, and path-based discovery. Use imports and git co-change history (discounting bulk moves/formatting) as supporting evidence for what belongs together. Mark dynamic-reference or text-search gaps explicitly.
-4. Load **only** the language references relevant to this scope:
-   - TypeScript/JavaScript → `references/languages/typescript.md`
-   - Go → `references/languages/go.md`
-   - Other stacks → consult primary framework/language docs and cite scope without treating framework conventions as universal rules.
+4. Consult primary framework/language docs when package visibility, module resolution, or runtime path discovery constrains moves; cite scope without treating framework conventions as universal rules.
 
 *Done when:* reviewed directories, their roles/constraints, and any inspection gaps are accounted for.
 
 ### Step 2: Assess
-Look for mixed concerns in one folder, one feature scattered across unrelated folders, ambiguous catch-all locations, redundant nesting, and inconsistent placement. Read implicated files before reporting; every proposed directory needs a clear responsibility and placement rule.
+Look for mixed concerns in one folder, one feature scattered across unrelated folders, ambiguous catch-all locations, redundant nesting, and inconsistent placement. Read implicated files before reporting; every proposed directory needs a clear responsibility and placement rule. For server projects using `etc/ctl/model/lib/static`, treat role separation across `ctl/`, `model/`, `lib/<kind>/` and route nesting under `ctl/<route>/` as intentional—not as scattered features or redundant nesting.
 
 For each finding, cite concrete paths, explain the navigation/change friction, and weigh benefit against churn and compatibility risk. If a cycle requires interface redesign, classify it as module-boundary work—moving folders will not fix it.
 
@@ -38,7 +35,7 @@ Keep unresolved inspection gaps visible. Honor a specific user request on health
    - Before/after directory tree
    - Responsibility of each proposed directory
    - Placement rule for the next similar file (when to keep local vs move to shared)
-3. Use project vocabulary and naming conventions. A feature folder is not automatically a new package, barrel file, public API, or architectural layer.
+3. Use project vocabulary and naming conventions (including `etc/ctl/model/lib` for server projects). A folder split is not automatically a new public API, barrel file, or extra architectural layer.
 4. Resolve choices affecting public paths, framework discovery, or package boundaries before finalizing. Preserve contracts via existing entry points or concrete forwarding plans; if contract preservation requires architectural redesign, stop that candidate and escalate it as module-boundary work.
 
 *Done when:* target layout, placement rules, and compatibility choices are settled.
