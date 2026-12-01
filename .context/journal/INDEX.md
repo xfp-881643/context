@@ -1,5 +1,11 @@
 # Journal Index
 
+## 2026-12
+
+| 날짜 | 작업 | 상태 | 태그 |
+|---|---|---|---|
+| 2026-12-01 | [`code-structure` Vue 3 디렉토리 구조 추가 및 `layouts/` 분리](2026-12-01-code-structure-layouts.md) | done | skills, code-structure |
+
 ## 2026-11
 
 | 날짜 | 작업 | 상태 | 태그 |

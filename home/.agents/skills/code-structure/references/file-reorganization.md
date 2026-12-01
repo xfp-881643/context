@@ -15,7 +15,7 @@ Find where file placement makes a project hard to navigate or change, and design
 *Done when:* reviewed directories, their roles/constraints, and any inspection gaps are accounted for.
 
 ### Step 2: Assess
-Look for mixed concerns in one folder, one feature scattered across unrelated folders, ambiguous catch-all locations, redundant nesting, and inconsistent placement. Read implicated files before reporting; every proposed directory needs a clear responsibility and placement rule. For server projects using `etc/ctl/model/lib/static`, treat role separation across `ctl/`, `model/`, `lib/<kind>/` and route nesting under `ctl/<route>/` as intentional—not as scattered features or redundant nesting.
+Look for mixed concerns in one folder, one feature scattered across unrelated folders, ambiguous catch-all locations, redundant nesting, and inconsistent placement. Read implicated files before reporting; every proposed directory needs a clear responsibility and placement rule. For projects following a layout in `layouts/` (such as server `etc/ctl/model/lib/static` or Vue 3 `src/{assets,components,layouts,pages,plugins,utils,views}`), treat its prescribed role directories and subdirectories as intentional—not as scattered features, catch-all folders, or redundant nesting.
 
 For each finding, cite concrete paths, explain the navigation/change friction, and weigh benefit against churn and compatibility risk. If a cycle requires interface redesign, classify it as module-boundary work—moving folders will not fix it.
 
@@ -35,7 +35,7 @@ Keep unresolved inspection gaps visible. Honor a specific user request on health
    - Before/after directory tree
    - Responsibility of each proposed directory
    - Placement rule for the next similar file (when to keep local vs move to shared)
-3. Use project vocabulary and naming conventions (including `etc/ctl/model/lib` for server projects). A folder split is not automatically a new public API, barrel file, or extra architectural layer.
+3. Use project vocabulary and naming conventions (including layouts in `layouts/` such as server or Vue 3 when applicable). A folder split is not automatically a new public API, barrel file, or extra architectural layer.
 4. Resolve choices affecting public paths, framework discovery, or package boundaries before finalizing. Preserve contracts via existing entry points or concrete forwarding plans; if contract preservation requires architectural redesign, stop that candidate and escalate it as module-boundary work.
 
 *Done when:* target layout, placement rules, and compatibility choices are settled.
