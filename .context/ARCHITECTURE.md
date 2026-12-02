@@ -1,5 +1,5 @@
 ---
-last_verified: 2026-11-15
+last_verified: 2026-12-02
 verified_against: 82ce1c0
 ---
 
@@ -10,6 +10,8 @@ verified_against: 82ce1c0
 flowchart LR
   A[install.sh] --> B[~/.agents/rules/context.md]
   A --> C[~/.agents/rules/context-reference.md]
+  A --> D[~/.agents/rules/coding.md]
+  A --> S[~/.agents/skills/*]
   G[project AGENTS.md] --> B
   C --> E[rule://context-reference]
   B --> F[project .context/]
@@ -21,6 +23,8 @@ flowchart LR
 | `install.sh` | `home/.agents/`를 `~/.agents/`로 복사 | `bash install.sh` | bash, curl/tar(원격) |
 | `home/.agents/rules/context.md` | 프로젝트별 선택 적용 컨텍스트 프로토콜 | 프로젝트 `AGENTS.md` | 파일 접근 |
 | `home/.agents/rules/context-reference.md` | 템플릿·스키마 rulebook | `rule://context-reference` | omp |
+| `home/.agents/rules/coding.md` | 프로젝트별 선택 적용 코딩 규율 (사전 반론·단순성·외과적 수정·검증) | 프로젝트 `AGENTS.md` | 파일 접근 |
+| `home/.agents/skills/code-structure/` | 책임 분리·레이아웃·SSOT 중복 방지 스킬 | 프로젝트 `AGENTS.md` / skill | 파일 접근 |
 | `README.md` | 설치·사용법 | - | - |
 | `AGENTS.md` | 이 저장소 자체 진입 규칙 | - | - |
 

@@ -1,12 +1,13 @@
 ---
 name: code-structure
 description: >
-  Keeps code split by responsibility while writing it: one responsibility per
-  file, dedicated directory layouts for server and Vue 3 projects and feature
-  directories otherwise, no catch-all files. Use whenever writing or adding
-  code (features, modules, components, handlers, scripts), deciding where new
-  code goes, or when a file is growing large. Also covers reorganizing
-  existing files/folders (plan first) and module split/merge decisions.
+  Keeps code split by responsibility with a single source of truth (SSOT) while
+  writing it: one responsibility per file, dedicated directory layouts for
+  server and Vue 3 projects and feature directories otherwise, no catch-all
+  files or duplicated shared definitions. Use whenever writing or adding code
+  (features, modules, components, handlers, scripts), deciding where new code
+  goes, or when a file is growing large. Also covers reorganizing existing
+  files/folders (plan first) and module split/merge decisions.
 ---
 
 # Code Structure
@@ -24,11 +25,12 @@ When writing code for a project type below (new projects, or existing code sitti
 
 ## While Writing Code
 
-### 1. Place before you write
-Before adding code, decide its home:
-1. If the project already has an established directory structure, follow it (inspect sibling directories). If the project is new, or existing files sit flat in one directory without structured separation, place new code using the defaults below without relocating unrelated existing files.
-2. For server or Vue 3 projects, read and follow the matching guide in `layouts/` (`layouts/server.md`, `layouts/vue3.md`).
-3. For other projects, name the feature or responsibility (e.g. `orders`, `auth`, `csv-export`). If that feature has a directory, put the code there; if not and it will have 2+ files, create one directory named after the feature. A single-file feature needs no directory; place it next to its closest related code.
+### 1. Check existing code and place before you write
+Before adding code:
+1. Search for existing helpers, components, constants, status/code definitions, API/route/menu definitions, or shared config in the codebase and reuse them rather than duplicating.
+2. If the project already has an established directory structure, follow it (inspect sibling directories). If the project is new, or existing files sit flat in one directory without structured separation, place new code using the defaults below without relocating unrelated existing files.
+3. For server or Vue 3 projects, read and follow the matching guide in `layouts/` (`layouts/server.md`, `layouts/vue3.md`).
+4. For other projects, name the feature or responsibility (e.g. `orders`, `auth`, `csv-export`). If that feature has a directory, put the code there; if not and it will have 2+ files, create one directory named after the feature. A single-file feature needs no directory; place it next to its closest related code.
 
 ### 2. One file, one responsibility
 A file holds one cohesive unit: one feature's logic, one component, one route/handler group, one data-access module, or one feature's types.
@@ -47,18 +49,25 @@ Split by responsibility, never by line count alone: `part1.ts` or `helpers2.go` 
 - For other projects, prefer feature-first directories (`orders/`, `users/`) over type-first ones (`controllers/`, `services/`, `models/`) unless the project already uses type-first or the framework requires it.
 - Flatten needless nesting (a directory holding one file, or a chain of single-child directories), except directories prescribed by an active layout in `layouts/` (such as server `ctl/<route>/` and `lib/<kind>/`, or Vue 3's standard subdirectories).
 
-### 4. Don't over-split
+### 4. Single source of truth (no duplicate definitions)
+- Maintain one source of truth for identical or semantically equivalent data and logic—especially constants, fixed strings, status/code definitions, API definitions, menu/route definitions, shared options/config, and repeatedly used objects/arrays.
+- When 2+ places share the same concept (even with different names or formats), consolidate it into an appropriate shared module (`src/utils/<name>.ts` in Vue 3, `lib/<kind>/` in Server, or a purpose-named shared directory otherwise) and import it everywhere needed.
+- Do not merge solely because values happen to match: keep separate definitions when their meaning, responsibility, or expected change cycle differs.
+- Avoid creating shared modules prematurely for single-use code, unless an active layout in `layouts/` prescribes a directory (such as Server `model/` or `lib/<kind>/`).
+
+### 5. Don't over-split
 - No file per tiny function; each file must make sense on its own.
 - No barrel/index files, path aliases, or packages added only to shorten imports.
 - No empty layer directories created for future use.
 
-### 5. Existing large files
+### 6. Existing large files
 When the task touches a file that already mixes many features:
 - Put the new feature's code in a new file in the right place instead of growing the old one.
 - Do not reorganize the existing file as a side effect. Report it (path, mixed features, proposed split) and split it only when the user asks, using `references/file-reorganization.md`.
 
-### 6. Before finishing
+### 7. Before finishing
 - [ ] Each new or changed file has one nameable responsibility.
+- [ ] Shared constants, definitions, and logic have one source of truth; no new duplicates of existing concepts.
 - [ ] New files sit with related code; no new catch-all files or directories.
 - [ ] Imports, build, and tests pass after splits; public import paths and runtime-discovered paths are unchanged.
 

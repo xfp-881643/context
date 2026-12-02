@@ -13,12 +13,11 @@ When delegating, instruct each subagent to read and follow `~/.agents/rules/cont
 
 ## Required Skills and Guidelines
 
-Before starting any code task, read these skills and follow their rules. If a file can't be read, stop and report.
-- code-structure: ~/.agents/skills/code-structure/SKILL.md (modularization/structure)
-- ponytail (ultra): ~/.agents/skills/ponytail/SKILL.md
-- karpathy-guidelines: ~/.agents/skills/karpathy-guidelines/SKILL.md
-- caveman (ultra): ~/.agents/skills/caveman/SKILL.md (response compression)
-On conflict, code-structure wins.
+Before starting any code task, read these rules and skills and follow them. If a file can't be read, stop and report.
+- code-structure: ~/.agents/skills/code-structure/SKILL.md (modularization, layouts, SSOT)
+- coding: ~/.agents/rules/coding.md (scope pushback, simplicity, surgical changes, verification)
+- ultracave: ~/.agents/skills/ultracave/SKILL.md (response compression)
+On conflict, `code-structure` wins on file/module layout and SSOT; `ultracave` applies to chat replies only.
 
 ## Restricted Files (Do Not Read or Modify)
 - `.env`, `.env.*` (Refer to `.env.example` instead)
