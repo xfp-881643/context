@@ -4,13 +4,14 @@ description: >
   Find what changed between a FigCraft/Figma design and the implemented UI
   without the user listing it, then implement only the delta. Per-screen pixel
   hashes find WHICH screens changed; a stored node tree per screen finds WHAT
-  changed. Use for "디자인 적용", "디자인 수정 반영", "뭐가 바뀌었는지 모르겠어",
-  design QA, or when a design file was edited again.
+  changed. Use for design QA or when a design file was edited again.
 ---
 
 # design-sync
 
 Design keeps changing; the user will not always say what changed. Detect the delta, report it, implement only it.
+
+Before using this skill, read `~/.agents/rules/ui.md` and follow it.
 
 ## State
 
