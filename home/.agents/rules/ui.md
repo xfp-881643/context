@@ -17,3 +17,7 @@ When a component is placed in a screen or layout but its behavior or content is 
 ## HTML Naming
 
 - **Class names**: keep each HTML `class` name at most 5 characters long.
+
+## Vue Styling
+
+- **SCSS only**: in Vue files and Vue projects, always write styles in SCSS (`<style lang="scss">` / `.scss`), never plain CSS.
