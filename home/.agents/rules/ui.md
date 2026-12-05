@@ -13,3 +13,7 @@ When a component is placed in a screen or layout but its behavior or content is 
 - **Single shared style**: If none exists, define one shared style (e.g. a utility class using `repeating-linear-gradient(-45deg, ...)`) in the project's shared stylesheet instead of repeating inline gradients across components.
 - **Readability**: Keep stripe contrast low enough that any placeholder label or layout cue remains legible.
 - **Cleanup**: Remove the diagonal stripe styling as soon as the component is implemented.
+
+## HTML Naming
+
+- **Class names**: keep each HTML `class` name at most 5 characters long.

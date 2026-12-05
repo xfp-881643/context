@@ -20,6 +20,11 @@ Solve the problem with the smallest complete, clean change. Defer to `code-struc
 - **Bug fixes**: grep every caller of the touched function before editing, and fix the root cause once in shared code.
 - **Edge cases & shortcuts**: between equally simple options, pick the one correct on edge cases. Preserve error handling and validation when moving or merging code. Comment only non-obvious *why* in one line; mark known limits with `shortcut: <limit>, <when to upgrade>`.
 
+## Naming
+
+- **Local variables**: keep names at most 2 characters long.
+- **Global variables**: keep names at most 15 characters long.
+
 ## Never Cut
 
 Validation at trust boundaries, error handling that prevents data loss, security, accessibility, real-hardware calibration, or anything explicitly requested by the user.

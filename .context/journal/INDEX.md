@@ -4,6 +4,7 @@
 
 | 날짜 | 작업 | 상태 | 태그 |
 |---|---|---|---|
+| 2026-12-05 | [변수·HTML class-name 길이 제한 규칙 추가](2026-12-05-naming-length-rules.md) | done | rules, coding, ui |
 | 2026-12-02 | [`ui.md` 규칙 신설 (미구현 컴포넌트 대각선 배경 표시)](2026-12-02-ui-rule-unimplemented-pattern.md) | done | rules, ui |
 | 2026-12-02 | [`coding.md` 규율 분리, `code-structure` SSOT 보강 및 `ultracave` 연동](2026-12-02-coding-rule-and-ssot.md) | done | rules, skills, code-structure |
 | 2026-12-01 | [`code-structure` Vue 3 디렉토리 구조 추가 및 `layouts/` 분리](2026-12-01-code-structure-layouts.md) | done | skills, code-structure |
