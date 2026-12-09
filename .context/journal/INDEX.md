@@ -4,6 +4,7 @@
 
 | 날짜 | 작업 | 상태 | 태그 |
 |---|---|---|---|
+| 2026-12-09 | [`code-structure` Server 레이아웃을 Application 레이아웃으로 개편 및 `ctl/` 역할 재정의](2026-12-09-code-structure-application-layout.md) | done | skills, code-structure |
 | 2026-12-05 | [Vue 작업 시 SCSS 전용 규칙 추가](2026-12-05-vue-scss-rule.md) | done | rules, ui, vue, scss |
 | 2026-12-05 | [변수·HTML class-name 길이 제한 규칙 추가](2026-12-05-naming-length-rules.md) | done | rules, coding, ui |
 | 2026-12-02 | [`ui.md` 규칙 신설 (미구현 컴포넌트 대각선 배경 표시)](2026-12-02-ui-rule-unimplemented-pattern.md) | done | rules, ui |
