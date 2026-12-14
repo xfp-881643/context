@@ -1,5 +1,5 @@
 ---
-last_verified: 2026-12-02
+last_verified: 2026-12-14
 verified_against: 82ce1c0
 ---
 
@@ -12,6 +12,7 @@ flowchart LR
   A --> C[~/.agents/rules/context-reference.md]
   A --> D[~/.agents/rules/coding.md]
   A --> U[~/.agents/rules/ui.md]
+  A --> M[~/.agents/rules/communication.md]
   A --> S[~/.agents/skills/*]
   G[project AGENTS.md] --> B
   C --> E[rule://context-reference]
@@ -26,6 +27,7 @@ flowchart LR
 | `home/.agents/rules/context-reference.md` | 템플릿·스키마 rulebook | `rule://context-reference` | omp |
 | `home/.agents/rules/coding.md` | 프로젝트별 선택 적용 코딩 규율 (사전 반론·단순성·외과적 수정·검증) | 프로젝트 `AGENTS.md` | 파일 접근 |
 | `home/.agents/rules/ui.md` | 프로젝트별 선택 적용 UI 규칙 (미구현 컴포넌트 대각선 배경 표시 등) | 프로젝트 `AGENTS.md` | 파일 접근 |
+| `home/.agents/rules/communication.md` | 전역 대화·판단 규율 (`alwaysApply: true`) | 전역 자동 주입 | omp rule discovery |
 | `home/.agents/skills/code-structure/` | 책임 분리·레이아웃·SSOT 중복 방지 스킬 | 프로젝트 `AGENTS.md` / skill | 파일 접근 |
 | `README.md` | 설치·사용법 | - | - |
 | `AGENTS.md` | 이 저장소 자체 진입 규칙 | - | - |
@@ -40,6 +42,7 @@ flowchart LR
 
 ## Invariants
 - `context.md`는 자동 주입되지 않는다.
+- `communication.md`만 `alwaysApply: true`로 전역 자동 주입된다.
 - `context-reference.md`는 `description` + `globs: .context/**` rulebook.
 - 배포 규칙은 `.context/journal/` 문서를 한국어로, 나머지 `.context/` 문서는 영어로 작성하도록 한다.
 - `journal/`은 task당 1파일, `journal/INDEX.md`는 전체 목록.
